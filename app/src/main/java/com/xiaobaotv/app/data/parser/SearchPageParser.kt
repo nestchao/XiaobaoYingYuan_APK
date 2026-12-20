@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.parser
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.domain.model.VodContent
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
@@ -9,8 +10,8 @@ import java.net.URLEncoder
 
 object SearchPageParser {
 
-    private const val BASE_URL = "https://www.xiaobaotv.tv"
-    private val DETAIL_ID_REGEX = Regex("""/movie/detail/(\d+)\.html""")
+    private const val BASE_URL = SITE_BASE_URL
+    private val DETAIL_ID_REGEX = Regex("""/vod/detail/id/(\d+)\.html""")
 
     fun parse(html: String, query: String): List<VodContent> {
         return try {
@@ -59,11 +60,9 @@ object SearchPageParser {
 
     fun buildSearchUrl(query: String, page: Int = 1): String {
         val encoded = URLEncoder.encode(query, "UTF-8")
-        return if (page <= 1) {
-            "$BASE_URL/search/wd/$encoded.html"
-        } else {
-            "$BASE_URL/search/page/$page/wd/$encoded.html"
-        }
+        // The paged form works for every page, page 1 included. The short
+        // /index.php/vod/search/wd/{q}.html form returns 0 results on ibaotv.com.
+        return "$BASE_URL/index.php/vod/search/page/${page.coerceAtLeast(1)}/wd/$encoded.html"
     }
 
     private fun extractLabeledText(element: Element, label: String): String? {

@@ -190,9 +190,9 @@ flowchart LR
 
 **How a title gets played**
 
-1. **Detail**: `/movie/detail/{id}.html` → `VodDetailParser` → `VodContent`, cached in memory → Room → network.
+1. **Detail**: `https://ibaotv.com/index.php/vod/detail/id/{id}.html` → `VodDetailParser` → `VodContent`, cached in memory → Room → network.
 2. **Sources and episodes**: `PlayPageParser` reads the source tabs and episode lists.
-3. **Stream URL**: the play page is fetched and the `.m3u8` URL is pulled from its JavaScript variables. `DetailViewModel` does this ahead of time and stores the result in `PlaybackUrlCache`.
+3. **Stream URL**: the play page is fetched and the `.m3u8` URL is read from its `player_xxx` JSON object. `DetailViewModel` does this ahead of time and stores the result in `PlaybackUrlCache`.
 4. **Playback**: ExoPlayer streams the HLS playlist through its disk cache.
 
 **Caching layers**

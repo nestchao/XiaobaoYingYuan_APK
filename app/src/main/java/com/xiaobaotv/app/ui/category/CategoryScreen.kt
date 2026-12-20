@@ -23,7 +23,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Animation
-import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MovieFilter
@@ -225,7 +225,7 @@ private val CategoryTabs = listOf(
     CategoryTab(2, "电视剧", Icons.Rounded.Tv, "热播剧集一次追个够"),
     CategoryTab(3, "综艺", Icons.Rounded.Mic, "爆笑综艺陪你放松"),
     CategoryTab(4, "动漫", Icons.Rounded.Animation, "新番连载与经典重温"),
-    CategoryTab(5, "短剧", Icons.Rounded.Bolt, "高能短剧停不下来")
+    CategoryTab(21, "纪录片", Icons.Rounded.Public, "真实世界的精彩记录")
 )
 
 private enum class CategoryPhase { Loading, Error, Empty, Grid }

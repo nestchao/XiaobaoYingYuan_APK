@@ -83,16 +83,13 @@ fun VodPosterCard(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Bottom scrim keeps the remark chip legible over busy artwork.
+            // Light shade on the bottom edge only, so the cover keeps its true
+            // colours. Relative stops scale with any card size (the old fixed
+            // startY = 420f sat below a ~205 px phone card and dimmed it all).
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = extras.posterScrim,
-                            startY = 420f
-                        )
-                    )
+                    .background(Brush.verticalGradient(*extras.posterScrimStops))
             )
 
             if (!vod.score.isNullOrBlank() && vod.score != "0.0") {

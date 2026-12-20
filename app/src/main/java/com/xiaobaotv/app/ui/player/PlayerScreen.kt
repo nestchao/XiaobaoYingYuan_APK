@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.ui.player
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import android.app.PictureInPictureParams
 import android.content.Context
 import android.media.AudioManager
@@ -358,7 +359,7 @@ fun PlayerScreen(
 
     val exoPlayer = remember(vodId) {
         val dataSourceFactory = DefaultHttpDataSource.Factory()
-            .setDefaultRequestProperties(mapOf("Referer" to "https://www.xiaobaotv.tv/"))
+            .setDefaultRequestProperties(mapOf("Referer" to "$SITE_BASE_URL/"))
         val cacheDataSourceFactory = androidx.media3.datasource.cache.CacheDataSource.Factory()
             .setCache(viewModel.exoPlayerCache)
             .setUpstreamDataSourceFactory(dataSourceFactory)
