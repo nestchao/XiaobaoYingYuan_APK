@@ -6,6 +6,7 @@ import com.xiaobaotv.app.data.local.VodContentDao
 import com.xiaobaotv.app.data.local.toDomain
 import com.xiaobaotv.app.data.local.toEntity
 import com.xiaobaotv.app.data.model.toDomain
+import com.xiaobaotv.app.data.parser.HtmlBody
 import com.xiaobaotv.app.data.parser.SearchPageParser
 import com.xiaobaotv.app.data.parser.ShowPageParser
 import com.xiaobaotv.app.data.parser.VodDetailParser
@@ -149,10 +150,9 @@ class ContentRepositoryImpl @Inject constructor(
                     return@withContext null
                 }
 
-                // Parse directly from response body stream to avoid allocating the full HTML string.
-                // Jsoup.parse(InputStream, charset, baseUri) reduces peak memory by ~50%.
-                val body = response.body ?: return@withContext null
-                val doc = Jsoup.parse(body.byteStream(), "UTF-8", url)
+                // Read as a string (not a stream) so a JSON-wrapped page can be unwrapped first.
+                val raw = response.body?.string() ?: return@withContext null
+                val doc = Jsoup.parse(HtmlBody.unwrap(raw), url)
                 val html = doc.html()
                 detailCache.put(id, html) // share with VideoRepositoryImpl
                 VodDetailParser.parseFromDocument(doc, id)
@@ -176,7 +176,7 @@ class ContentRepositoryImpl @Inject constructor(
                     return@withContext emptyList()
                 }
 
-                val html = response.body?.string() ?: return@withContext emptyList()
+                val html = HtmlBody.unwrap(response.body?.string() ?: return@withContext emptyList())
                 val results = SearchPageParser.parse(html, query)
 
                 // Log HTML snippet when parser returns nothing, to distinguish "no results" from parser failure
@@ -222,7 +222,7 @@ class ContentRepositoryImpl @Inject constructor(
                     return@withContext emptyList()
                 }
 
-                val html = response.body?.string() ?: return@withContext emptyList()
+                val html = HtmlBody.unwrap(response.body?.string() ?: return@withContext emptyList())
                 val results = ShowPageParser.parse(html, typeId)
                 Timber.d("Show page typeId=" + typeId + " page=" + page + " bytes=" + html.length + " parsed=" + results.size)
                 results

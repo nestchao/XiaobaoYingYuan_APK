@@ -2,6 +2,7 @@ package com.xiaobaotv.app.data.repository
 
 import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.data.cache.DetailPageCache
+import com.xiaobaotv.app.data.parser.HtmlBody
 import com.xiaobaotv.app.data.parser.PlayPageParser
 import com.xiaobaotv.app.domain.model.VideoSource
 import com.xiaobaotv.app.domain.repository.VideoRepository
@@ -88,7 +89,7 @@ class VideoRepositoryImpl @Inject constructor(
                             Timber.w("HTTP ${response.code} fetching $url (attempt ${attempt + 1})")
                             null
                         } else {
-                            response.body?.string()
+                            response.body?.string()?.let(HtmlBody::unwrap)
                         }
                     }
                 }

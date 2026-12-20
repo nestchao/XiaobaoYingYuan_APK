@@ -46,16 +46,7 @@ object PlayPageParser {
         try {
             // Handle server behavior: sometimes returns HTML wrapped in a JSON string
             // (content-type: application/json) with escaped quotes. Unwrap it first.
-            val processed = try {
-                val trimmed = html.trim()
-                if (trimmed.startsWith("\"")) {
-                    org.json.JSONTokener(trimmed).nextValue() as String
-                } else {
-                    html
-                }
-            } catch (_: Exception) {
-                html
-            }
+            val processed = HtmlBody.unwrap(html)
 
             // 1. Preferred: read "url" from the player JSON object
             //    (var player_aaaa = {...}). The page has other "url" keys too:

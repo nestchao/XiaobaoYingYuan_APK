@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.ui.navigation
 
+import com.xiaobaotv.app.BuildConfig
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -524,7 +525,7 @@ private fun SideNavigation(
         SideSettingsItem(onClick = onSettingsClick)
         Spacer(Modifier.height(14.dp))
         Text(
-            text = "小宝影院 · v1.2.0",
+            text = "小宝影院 · v${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             modifier = Modifier.padding(start = 12.dp)
