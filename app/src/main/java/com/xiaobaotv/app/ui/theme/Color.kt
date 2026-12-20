@@ -82,8 +82,11 @@ data class XiaobaoExtraColors(
     val cardBorder: Color,
     /** Top-to-bottom scrim painted over hero imagery. */
     val heroScrim: List<Color>,
-    /** Bottom scrim used over poster/hero art for text legibility. */
-    val posterScrim: List<Color>,
+    /**
+     * Bottom-only shade over poster art, as relative colour stops so it fits any
+     * card height. Use as Brush.verticalGradient(*posterScrimStops).
+     */
+    val posterScrimStops: Array<Pair<Float, Color>>,
     /** Selected nav indicator tint. */
     val navIndicator: Color,
     /** Skeleton shimmer colors. */
@@ -95,6 +98,16 @@ data class XiaobaoExtraColors(
     val rating: Color,
     /** Scrim behind floating player controls. */
     val playerScrim: Color,
+)
+
+/**
+ * Poster covers stay at full brightness; only the bottom ~28% gets a light
+ * shade behind the HD / episode label (which has its own ScrimPill too).
+ */
+private val PosterScrimStops: Array<Pair<Float, Color>> = arrayOf(
+    0f to Color.Transparent,
+    0.72f to Color.Transparent,
+    1f to Color.Black.copy(alpha = 0.45f)
 )
 
 val DarkExtraColors = XiaobaoExtraColors(
@@ -113,7 +126,7 @@ val DarkExtraColors = XiaobaoExtraColors(
         Color(0x8C050810),
         Color(0xF2050810)
     ),
-    posterScrim = listOf(Color.Transparent, Color(0xA6030509)),
+    posterScrimStops = PosterScrimStops,
     navIndicator = Color(0xFF8CA5FF),
     shimmerBase = Color(0xFF16223A),
     shimmerHighlight = Color(0xFF23334F),
@@ -138,7 +151,7 @@ val LightExtraColors = XiaobaoExtraColors(
         Color(0x99000000),
         Color(0xF2000000)
     ),
-    posterScrim = listOf(Color.Transparent, Color(0xA6030509)),
+    posterScrimStops = PosterScrimStops,
     navIndicator = Color(0xFF3D5BD9),
     shimmerBase = Color(0xFFDCE4F2),
     shimmerHighlight = Color(0xFFF5F9FF),

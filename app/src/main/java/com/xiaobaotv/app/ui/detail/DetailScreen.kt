@@ -644,7 +644,7 @@ private fun PosterArtwork(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(extras.posterScrim))
+                .background(Brush.verticalGradient(*extras.posterScrimStops))
         )
         if (!vod.remarks.isNullOrBlank()) {
             ScrimPill(
