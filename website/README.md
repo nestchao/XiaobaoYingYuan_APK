@@ -53,7 +53,7 @@ GitHub Pages is configured with source branch `gh-pages`, path `/`.
   runtime, so theme changes are picked up automatically.
 - Screenshots are generated from the emulator QA captures and converted to
   WebP. Keep the 760×1351 (phone) and 1440×810 (tablet) aspect ratios.
-- The download button points at the `v1.3.0` GitHub Release asset. When a newer
+- The download button points at the `v1.3.1` GitHub Release asset. When a newer
   version ships, update the URL (hero, download section, JSON-LD), the SHA-256,
   the hero eyebrow, and add an entry at the top of the `#changelog` timeline
   (move the `is-latest` class to it).

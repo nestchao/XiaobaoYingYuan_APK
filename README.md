@@ -267,7 +267,8 @@ Further reading: [docs/UI_REDESIGN.md](docs/UI_REDESIGN.md) (design system, moti
 
 | Version | Date | Highlights |
 |---|---|---|
-| [**v1.3.0**](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.3.0) · Aurora Player | 2026-11-15 | Five-button transport, screen lock, PiP, long-press 2×, scrub time bubble, tablet episode panel |
+| [**v1.3.1**](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.3.1) · ibaotv.com | 2026-12-20 | Switch to the new domain ibaotv.com, fix playback parsing, 短剧 tab becomes 纪录片, full-brightness poster covers |
+| [v1.3.0](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.3.0) · Aurora Player | 2026-11-15 | Five-button transport, screen lock, PiP, long-press 2×, scrub time bubble, tablet episode panel |
 | [v1.2.0](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.2.0) · Aurora UI | 2026-11-14 | Full redesign: glass design system, dual themes, phone and tablet navigation, all eight screens redrawn |
 | [v1.1.0](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.1.0) | 2026-09-14 | Infinite search paging, swipe seek preview, brightness and volume gestures, light theme |
 | [v1.0.0](https://github.com/nestchao/XiaobaoYingYuan_APK/releases/tag/v1.0.0) | 2026-06-27 | First release: home carousel, categories, search, multi-source player, auto-next, caching |
