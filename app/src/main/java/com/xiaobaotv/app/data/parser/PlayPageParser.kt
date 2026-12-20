@@ -2,6 +2,8 @@ package com.xiaobaotv.app.data.parser
 
 import com.xiaobaotv.app.domain.model.Episode
 import com.xiaobaotv.app.domain.model.VideoSource
+import com.squareup.moshi.JsonReader
+import okio.Buffer
 import org.jsoup.Jsoup
 import timber.log.Timber
 
@@ -55,19 +57,77 @@ object PlayPageParser {
                 html
             }
 
-            // Pattern to match "url":"http...m3u8" or similar in script tags
-            // CMS has multiple "url" keys; the LAST one in the HTML is the video URL
-            // (first is the CMS config: url:www.xiaobaotv.tv)
-            val regex = "\"url\":\"([^\"]+)\"".toRegex()
-            val matches = regex.findAll(processed).toList()
-            val rawUrl = if (matches.isNotEmpty()) matches.last().groupValues[1] else null
+            // 1. Preferred: read "url" from the player JSON object
+            //    (var player_aaaa = {...}). The page has other "url" keys too:
+            //    the MacCMS config ("url":"ibaotv.com") comes before it, and
+            //    ibaotv.com adds another "url" after it, so "last match" is no
+            //    longer the video.
+            extractPlayerJsonUrl(processed)?.let { return it }
 
-            if (rawUrl != null) {
-                // Decode unicode escapes if any (e.g. \/ -> /)
-                return rawUrl.replace("\\/", "/")
-            }
+            // 2. Fallback: scan every "url":"..." value and take the last one
+            //    that is a real http(s) address after unescaping \/ to /.
+            val regex = "\"url\":\"([^\"]+)\"".toRegex()
+            val rawUrl = regex.findAll(processed)
+                .map { it.groupValues[1].replace("\\/", "/") }
+                .lastOrNull { it.startsWith("http") }
+
+            if (rawUrl != null) return rawUrl
         } catch (e: Exception) {
             Timber.e(e, "Error extracting playback URL")
+        }
+        return null
+    }
+
+    private val PLAYER_VAR_REGEX = Regex("""player_\w+\s*=\s*\{""")
+
+    /** Finds `player_xxx = {...}`, cuts out the balanced JSON object and reads its top-level "url". */
+    private fun extractPlayerJsonUrl(html: String): String? {
+        val match = PLAYER_VAR_REGEX.find(html) ?: return null
+        val start = match.range.last // index of the opening '{'
+        val json = sliceJsonObject(html, start) ?: return null
+        return try {
+            val reader = JsonReader.of(Buffer().writeUtf8(json))
+            reader.isLenient = true
+            var url: String? = null
+            reader.beginObject()
+            while (reader.hasNext()) {
+                if (reader.nextName() == "url" && reader.peek() == JsonReader.Token.STRING) {
+                    url = reader.nextString()
+                } else {
+                    reader.skipValue()
+                }
+            }
+            reader.endObject()
+            url?.trim()?.takeIf { it.startsWith("http") }
+        } catch (e: Exception) {
+            Timber.w(e, "Player JSON could not be read, falling back to regex")
+            null
+        }
+    }
+
+    /** Returns the text of the JSON object that opens at [start], honouring strings and escapes. */
+    private fun sliceJsonObject(text: String, start: Int): String? {
+        var depth = 0
+        var inString = false
+        var escaped = false
+        for (i in start until text.length) {
+            val c = text[i]
+            if (inString) {
+                when {
+                    escaped -> escaped = false
+                    c == '\\' -> escaped = true
+                    c == '"' -> inString = false
+                }
+                continue
+            }
+            when (c) {
+                '"' -> inString = true
+                '{' -> depth++
+                '}' -> {
+                    depth--
+                    if (depth == 0) return text.substring(start, i + 1)
+                }
+            }
         }
         return null
     }

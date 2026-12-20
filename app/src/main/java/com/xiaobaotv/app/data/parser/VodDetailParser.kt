@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.parser
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.domain.model.VodContent
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -32,7 +33,7 @@ object VodDetailParser {
             VodContent(
                 id = vodId,
                 name = name,
-                pic = if (pic.startsWith("http")) pic else "https://www.xiaobaotv.tv" + pic,
+                pic = if (pic.startsWith("http")) pic else SITE_BASE_URL + pic,
                 actor = actor,
                 director = director,
                 area = area,
@@ -55,7 +56,11 @@ object VodDetailParser {
     }
 
     private fun extractGenre(doc: Document): Pair<Int, String?> {
-        val el = doc.selectFirst("p.data a[href^=/movie/show/]")
+        // New site links the genre as /index.php/vod/type/id/{t}.html; the old
+        // /movie/show/{t}.html form is still accepted for saved pages.
+        val el = doc.selectFirst(
+            "p.data a[href^=/index.php/vod/type/id/], p.data a[href^=/movie/show/]"
+        )
         val href = el?.attr("href") ?: return Pair(0, null)
         val typeId = TYPE_ID_REGEX.find(href)?.value?.toIntOrNull() ?: 0
         val typeName = el.text().trim()

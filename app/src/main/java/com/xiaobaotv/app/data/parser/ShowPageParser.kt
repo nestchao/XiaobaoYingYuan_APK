@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.parser
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.domain.model.VodContent
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -7,8 +8,8 @@ import timber.log.Timber
 
 object ShowPageParser {
 
-    private const val BASE_URL = "https://www.xiaobaotv.tv"
-    private val DETAIL_ID_REGEX = Regex("""/movie/detail/(\d+)\.html""")
+    private const val BASE_URL = SITE_BASE_URL
+    private val DETAIL_ID_REGEX = Regex("""/vod/detail/id/(\d+)\.html""")
 
     fun parse(html: String, typeId: Int): List<VodContent> {
         return try {
@@ -46,11 +47,10 @@ object ShowPageParser {
 
     fun buildShowPageUrl(typeId: Int, page: Int): String {
         return if (page <= 1) {
-            "$BASE_URL/movie/show/$typeId.html"
+            "$BASE_URL/index.php/vod/show/id/$typeId.html"
         } else {
-            // The site uses /show/{type}/page/{page}.html. The old
-            // /show/{type}-{page}.html URL returns an empty 200 response.
-            "$BASE_URL/movie/show/$typeId/page/$page.html"
+            // The site uses /show/id/{type}/page/{page}.html for later pages.
+            "$BASE_URL/index.php/vod/show/id/$typeId/page/$page.html"
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.repository
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.data.cache.DetailPageCache
 import com.xiaobaotv.app.data.parser.PlayPageParser
 import com.xiaobaotv.app.domain.model.VideoSource
@@ -22,7 +23,7 @@ class VideoRepositoryImpl @Inject constructor(
     @Named("httpDispatcher") private val httpDispatcher: CoroutineDispatcher
 ) : VideoRepository {
 
-    private val baseUrl = "https://www.xiaobaotv.tv"
+    private val baseUrl = SITE_BASE_URL
     private val sourcesCache = object : LinkedHashMap<Int, List<VideoSource>>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, List<VideoSource>>?): Boolean {
             return size > MAX_SOURCES_CACHE
@@ -42,7 +43,7 @@ class VideoRepositoryImpl @Inject constructor(
             // Use shared detail cache to avoid duplicate requests.
             // getOrFetch handles concurrent access so parallel coroutines share one fetch.
             val html = detailCache.getOrFetch(vodId) {
-                fetchWithRetry("$baseUrl/movie/detail/$vodId.html")
+                fetchWithRetry("$baseUrl/index.php/vod/detail/id/$vodId.html")
                     ?: throw Exception("Failed to fetch detail page")
             }
             val sources = withContext(httpDispatcher) {

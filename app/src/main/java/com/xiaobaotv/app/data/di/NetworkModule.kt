@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.di
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import android.app.Application
 import com.squareup.moshi.Moshi
 import com.xiaobaotv.app.BuildConfig
@@ -24,7 +25,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "https://www.xiaobaotv.tv/"
+    private const val BASE_URL = "$SITE_BASE_URL/"
     private const val CONNECT_TIMEOUT = 15L
     private const val READ_TIMEOUT = 30L
 

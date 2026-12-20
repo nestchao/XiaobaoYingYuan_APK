@@ -24,6 +24,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Layers
 
+- Site: `https://ibaotv.com` (MacCMS "myui" template), set once in `data/remote/SiteConfig.kt`
 - **`data/`** — Network, parsing, local DB, caches
   - `data/remote/` — Retrofit API (`XiaobaoApi`)
   - `data/parser/` — Jsoup-based HTML parsers for scraping vod detail, play pages, search, and category pages
@@ -62,10 +63,10 @@ Bottom nav with 4 tabs: Home, Categories, Search, Profile. Uses Jetpack Navigati
 
 ### Parser Overview
 
-- `VodDetailParser` — Parses `/movie/detail/{id}.html` → `VodContent`
-- `PlayPageParser` — Parses video source tabs + episode lists; extracts m3u8 URL from JS variables
-- `SearchPageParser` — Parses `/search/wd/{query}.html` → list of `VodContent`
-- `ShowPageParser` — Parses `/movie/show/{typeId}.html` → list of `VodContent`
+- `VodDetailParser` — Parses `/index.php/vod/detail/id/{id}.html` → `VodContent`
+- `PlayPageParser` — Parses video source tabs + episode lists; extracts m3u8 URL from the `player_xxx` JSON
+- `SearchPageParser` — Parses `/index.php/vod/search/page/{n}/wd/{query}.html` → list of `VodContent`
+- `ShowPageParser` — Parses `/index.php/vod/show/id/{typeId}.html` → list of `VodContent`
 
 ### Key Patterns
 

@@ -1,5 +1,6 @@
 package com.xiaobaotv.app.data.repository
 
+import com.xiaobaotv.app.data.remote.SITE_BASE_URL
 import com.xiaobaotv.app.data.cache.DetailPageCache
 import com.xiaobaotv.app.data.local.VodContentDao
 import com.xiaobaotv.app.data.local.toDomain
@@ -33,7 +34,7 @@ class ContentRepositoryImpl @Inject constructor(
     @Named("httpDispatcher") private val httpDispatcher: CoroutineDispatcher
 ) : ContentRepository {
 
-    private val baseUrl = "https://www.xiaobaotv.tv"
+    private val baseUrl = SITE_BASE_URL
     private val vodCache = object : LinkedHashMap<Int, VodContent>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, VodContent>?): Boolean {
             return size > MAX_VOD_CACHE
@@ -139,7 +140,7 @@ class ContentRepositoryImpl @Inject constructor(
 
     private suspend fun fetchDetailPage(id: Int): VodContent? = withContext(httpDispatcher) {
         try {
-            val url = "$baseUrl/movie/detail/$id.html"
+            val url = "$baseUrl/index.php/vod/detail/id/$id.html"
             val request = Request.Builder().url(url).build()
             client.newCall(request).execute().use { response ->
                 // Detect rate limiting / server errors
