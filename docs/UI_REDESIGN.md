@@ -173,8 +173,9 @@ Route transitions (`XiaobaoNavHost.kt`):
 - Tablet: centered 720dp column; animated section entrance.
 
 ### Chrome & identity
-- New adaptive launcher icon: midnight aurora background with a gradient play
-  tile + monochrome themed variant for Android 13+.
+- Adaptive launcher icon ("Treasure Gem", Dec 2026): a faceted crystal play
+  button with gold sparkles on the midnight aurora background, optically
+  centred, + monochrome themed variant for Android 13+.
 - Splash background matches the Compose canvas (values/values-night) so there
   is no white/black flash on launch.
 - App version bumped to **1.2.0** (versionCode 3).

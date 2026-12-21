@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Aurora brand mark: a gradient play tile on the midnight canvas. -->
+<!-- B · Treasure Gem 宝: launcher foreground layer. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -8,27 +8,71 @@
     android:viewportHeight="108">
 
     <path
-        android:pathData="M46,22 L62,22 A24,24 0 0 1 86,46 L86,62 A24,24 0 0 1 62,86 L46,86 A24,24 0 0 1 22,62 L22,46 A24,24 0 0 1 46,22 Z">
+        android:pathData="M39.57,34 L74.21,54 L60.81,54 L46.26,45.6 Z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
-                android:startX="26"
-                android:startY="24"
-                android:endX="84"
-                android:endY="86">
-                <item android:offset="0.0" android:color="#FF5B7CFA" />
-                <item android:offset="0.55" android:color="#FF7C6BFC" />
-                <item android:offset="1.0" android:color="#FF9B7BFF" />
+                android:startX="39.57"
+                android:startY="34"
+                android:endX="74.21"
+                android:endY="54">
+                <item android:offset="0" android:color="#FFD6DEFF" />
+                <item android:offset="1" android:color="#FFA8B6FF" />
             </gradient>
         </aapt:attr>
     </path>
 
     <path
-        android:pathData="M46,22 L62,22 A24,24 0 0 1 86,46 L86,62 A24,24 0 0 1 62,86 L46,86 A24,24 0 0 1 22,62 L22,46 A24,24 0 0 1 46,22 Z"
-        android:strokeWidth="2"
-        android:strokeColor="#40FFFFFF" />
+        android:pathData="M39.57,34 L39.57,74 L46.26,62.4 L46.26,45.6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="39.57"
+                android:startY="34"
+                android:endX="39.57"
+                android:endY="74">
+                <item android:offset="0" android:color="#FF8CA5FF" />
+                <item android:offset="1" android:color="#FF6C86F6" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M47,38 L47,70 A2.5,2.5 0 0 0 50.8,72.1 L74.3,56.1 A2.5,2.5 0 0 0 74.3,51.9 L50.8,35.9 A2.5,2.5 0 0 0 47,38 Z" />
+        android:pathData="M39.57,74 L74.21,54 L60.81,54 L46.26,62.4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="39.57"
+                android:startY="74"
+                android:endX="74.21"
+                android:endY="54">
+                <item android:offset="0" android:color="#FF5A3FD8" />
+                <item android:offset="1" android:color="#FF8B6BFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path
+        android:pathData="M46.26,45.6 L60.81,54 L46.26,62.4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="46.26"
+                android:startY="45.6"
+                android:endX="46.26"
+                android:endY="62.4">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FFE3E9FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path
+        android:fillColor="#FFFFBE73"
+        android:pathData="M74.5,27.5 Q74.5,33.5 80.5,33.5 Q74.5,33.5 74.5,39.5 Q74.5,33.5 68.5,33.5 Q74.5,33.5 74.5,27.5 Z" />
+
+    <path
+        android:fillColor="#FFFFBE73"
+        android:fillAlpha="0.75"
+        android:pathData="M31,70.8 Q31,74 34.2,74 Q31,74 31,77.2 Q31,74 27.8,74 Q31,74 31,70.8 Z" />
 </vector>
